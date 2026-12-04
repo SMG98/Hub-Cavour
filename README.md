@@ -1,13 +1,14 @@
 # Cavour Hub
 
 Aplicação web privada para a operação da **Cavour** (sapatos, cintos, carteiras, mochilas e malas de terno).
-Esta primeira versão traz a casca compartilhada do hub e o módulo **Financeiro**, com **Fornecedores** e **Contas a pagar**.
+Traz a casca compartilhada do hub, o módulo **Financeiro** (com **Fornecedores** e **Contas a pagar**) e o módulo **Clientes**.
 
 | Área | O que faz |
 | --- | --- |
 | Visão geral | Atalhos para os módulos e resumo das parcelas vencidas e a vencer |
 | Financeiro | Resumo do período, fluxo de caixa, pró-labore, contas a pagar e categorias |
 | Fornecedores | Cadastro com busca, pedidos, pagamentos, saldo em aberto, vencido e próximo vencimento |
+| Clientes | Cadastro (nascimento, endereço, empresa, contato), pedidos com vários produtos, situação (comprado, em andamento, desejado), contagem por tipo de produto, lista de desejos e aniversariantes do mês |
 
 ## Tecnologia
 
@@ -72,7 +73,10 @@ Os testes de ponta a ponta usam um banco separado em `data/e2e/`.
   parcela é conferido com trava de escrita, então envios simultâneos não pagam a mais, e o reenvio do mesmo formulário
   (mesma chave) não duplica. Correções e estornos atualizam pagamento, caixa e saldo juntos e ficam no histórico.
 - **Status** (A pagar, Parcialmente pago, Pago) vem do histórico de pagamentos; **Vencido** = vencimento antes de hoje com saldo.
-- **Arquivar** categoria ou fornecedor tira das opções novas, mas mantém os registros antigos legíveis.
+- **Pedidos de clientes**: um pedido reúne vários produtos (sapato, cinto, carteira, mochila, mala de terno) do mesmo dia.
+  Situação: *Comprado* (entregue), *Em andamento* ou *Desejado* (sem estoque). Preço é obrigatório em compras e opcional
+  em desejos. Total gasto = compras + em andamento. Os pedidos de clientes ainda **não** lançam entradas no Financeiro.
+- **Arquivar** categoria, fornecedor ou cliente tira das opções novas, mas mantém os registros antigos legíveis.
 
 ## Estrutura
 
@@ -84,6 +88,7 @@ src/
   modules/financeiro/ categorias, livro-caixa, resumo e saldos
   modules/fornecedores/
   modules/contas-a-pagar/ pedidos, parcelas, pagamentos
+  modules/clientes/   cadastro de clientes e pedidos
   db/                 schema, cliente e seed
   lib/                dinheiro, datas, autenticação
 drizzle/              migrações SQL

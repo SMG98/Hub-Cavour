@@ -4,6 +4,7 @@ import { DateBR, Money, PageHeader, Stat, TableWrap } from "@/components/ui";
 import { addDays, currentMonth, formatMonthBR, monthRange, todayISO } from "@/lib/dates";
 import { openObligations } from "@/modules/contas-a-pagar/payables";
 import { computeSummary } from "@/modules/financeiro/summary";
+import { customerOverview } from "@/modules/clientes/customers";
 
 export const metadata = { title: "Visão geral" };
 
@@ -16,12 +17,13 @@ export default async function HomePage() {
   const { start, end } = monthRange(month);
   const s = computeSummary(db, start, end, today);
   const list = [...ob.overdue, ...soon].slice(0, 8);
+  const cs = customerOverview(db);
 
   return (
     <>
       <PageHeader title="Visão geral" description={<>Hoje é <DateBR iso={today} />.</>} />
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <Link href="/financeiro" className="card block p-5 transition hover:border-brand-600">
           <div className="flex items-baseline justify-between">
             <h2 className="text-lg font-semibold">Financeiro</h2>
@@ -38,6 +40,15 @@ export default async function HomePage() {
           <h2 className="text-lg font-semibold">Fornecedores</h2>
           <p className="mt-3 text-sm text-stone-600">Cadastro, pedidos, pagamentos e saldos em aberto por fornecedor.</p>
           <p className="mt-3 text-sm text-brand-700">Abrir fornecedores →</p>
+        </Link>
+        <Link href="/clientes" className="card block p-5 transition hover:border-brand-600">
+          <h2 className="text-lg font-semibold">Clientes</h2>
+          <dl className="mt-3 grid grid-cols-3 gap-2 text-sm">
+            <div><dt className="text-stone-500">Clientes</dt><dd className="font-medium">{cs.customers}</dd></div>
+            <div><dt className="text-stone-500">Em andamento</dt><dd className="font-medium">{cs.inProgress}</dd></div>
+            <div><dt className="text-stone-500">Desejos</dt><dd className="font-medium">{cs.wished}</dd></div>
+          </dl>
+          <p className="mt-3 text-sm text-brand-700">Cadastro, pedidos e lista de desejos →</p>
         </Link>
       </div>
 

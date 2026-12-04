@@ -5,11 +5,12 @@ import { requireOwner } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
-/** Casca compartilhada do hub. Novas áreas entram aqui ao lado de Financeiro e Fornecedores. */
+/** Casca compartilhada do hub. Novas áreas entram aqui ao lado de Financeiro, Fornecedores e Clientes. */
 const AREAS = [
   { href: "/", label: "Visão geral", exact: true },
   { href: "/financeiro", label: "Financeiro" },
   { href: "/fornecedores", label: "Fornecedores" },
+  { href: "/clientes", label: "Clientes" },
 ];
 
 export default async function HubLayout({ children }: { children: React.ReactNode }) {

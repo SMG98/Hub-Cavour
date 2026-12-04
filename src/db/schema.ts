@@ -247,3 +247,81 @@ export const cashMovements = sqliteTable(
     ),
   ],
 );
+
+// ---------------------------------------------------------------------------
+// Clientes
+
+export const customers = sqliteTable(
+  "customers",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    name: text("name").notNull(),
+    /** `YYYY-MM-DD`, opcional. */
+    birthDate: text("birth_date"),
+    phone: text("phone"),
+    email: text("email"),
+    instagram: text("instagram"),
+    address: text("address"),
+    company: text("company"),
+    notes: text("notes"),
+    archivedAt: text("archived_at"),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index("customers_name").on(t.name)],
+);
+
+export const PRODUCT_TYPES = ["sapato", "cinto", "carteira", "mochila", "mala_de_terno"] as const;
+export type ProductType = (typeof PRODUCT_TYPES)[number];
+
+/** entregue = já comprou; em_andamento = está comprando; desejado = quer, mas não havia estoque. */
+export const ORDER_STATUSES = ["entregue", "em_andamento", "desejado"] as const;
+export type OrderStatus = (typeof ORDER_STATUSES)[number];
+
+export const SALES_CHANNELS = ["site", "whatsapp", "instagram", "b2c", "outro"] as const;
+export type SalesChannel = (typeof SALES_CHANNELS)[number];
+
+/** Pedido do cliente: um ou mais produtos num mesmo dia. */
+export const customerOrders = sqliteTable(
+  "customer_orders",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    customerId: integer("customer_id")
+      .notNull()
+      .references(() => customers.id, { onDelete: "restrict" }),
+    orderDate: text("order_date").notNull(),
+    status: text("status", { enum: ORDER_STATUSES }).notNull(),
+    channel: text("channel", { enum: SALES_CHANNELS }),
+    notes: text("notes"),
+    /** Soma dos itens com preço. Pode ser zero em desejos sem preço. */
+    totalCents: integer("total_cents").notNull().default(0),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    index("customer_orders_customer").on(t.customerId),
+    index("customer_orders_status").on(t.status),
+    check("customer_orders_total_nonneg", sql`${t.totalCents} >= 0`),
+  ],
+);
+
+export const customerOrderItems = sqliteTable(
+  "customer_order_items",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    orderId: integer("order_id")
+      .notNull()
+      .references(() => customerOrders.id, { onDelete: "cascade" }),
+    position: integer("position").notNull(),
+    productType: text("product_type", { enum: PRODUCT_TYPES }).notNull(),
+    description: text("description"),
+    quantity: integer("quantity").notNull(),
+    /** Opcional em desejos; obrigatório em compras. */
+    unitPriceCents: integer("unit_price_cents"),
+    totalCents: integer("total_cents").notNull().default(0),
+  },
+  (t) => [
+    index("customer_order_items_order").on(t.orderId),
+    check("customer_order_items_qty_positive", sql`${t.quantity} > 0`),
+  ],
+);
