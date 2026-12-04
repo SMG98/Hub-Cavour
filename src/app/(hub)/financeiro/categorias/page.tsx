@@ -45,7 +45,7 @@ export default async function CategoriasPage() {
           </table>
         </TableWrap>
         <div className="card h-fit p-4">
-          <h2 className="mb-3 font-semibold">Nova categoria</h2>
+          <h2 className="mb-3 font-display text-xl font-semibold text-ink-900">Nova categoria</h2>
           <ActionForm action={createCategoryAction}>
             <TextField name="name" label="Nome" required />
             <SubmitButton>Adicionar</SubmitButton>

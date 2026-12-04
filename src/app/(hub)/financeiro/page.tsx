@@ -34,7 +34,7 @@ export default async function ResumoPage({ searchParams }: { searchParams: SP })
       <PageHeader title="Resumo financeiro" actions={<QuickActions />} />
       <PeriodPicker basePath="/financeiro" period={period} />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         <Stat label="Saldo inicial" value={<Money cents={s.openingCents} />} hint={openingHint} />
         <Stat label="Entradas recebidas" tone="positive" value={<Money cents={s.receiptsCents} />} />
         <Stat label="Saídas pagas" value={<Money cents={s.outflowsCents} />} />
@@ -52,7 +52,7 @@ export default async function ResumoPage({ searchParams }: { searchParams: SP })
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <section>
-          <h2 className="mb-3 text-lg font-semibold">Saídas pagas por tipo</h2>
+          <h2 className="mb-3 font-display text-2xl font-semibold text-ink-900">Saídas pagas por tipo</h2>
           <TableWrap>
             <table className="table">
               <tbody>
@@ -75,7 +75,7 @@ export default async function ResumoPage({ searchParams }: { searchParams: SP })
           </TableWrap>
         </section>
         <section>
-          <h2 className="mb-3 text-lg font-semibold">Despesas por categoria</h2>
+          <h2 className="mb-3 font-display text-2xl font-semibold text-ink-900">Despesas por categoria</h2>
           {s.expensesByCategory.length ? (
             <TableWrap>
               <table className="table">
@@ -99,7 +99,7 @@ export default async function ResumoPage({ searchParams }: { searchParams: SP })
       </div>
 
       <Section title="Obrigações com fornecedores" actions={<Link href="/financeiro/contas-a-pagar?status=em_aberto" className="link text-sm">Ver contas a pagar</Link>}>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="stagger grid gap-4 sm:grid-cols-2">
           <Stat label="Vencido" tone={s.obligations.overdueCents ? "negative" : "default"} value={<Money cents={s.obligations.overdueCents} />} hint={`${s.obligations.overdueCount} parcela(s) em aberto com vencimento antes de hoje`} />
           <Stat label="A vencer" value={<Money cents={s.obligations.upcomingCents} />} hint={s.obligations.nextDueDate ? `Próximo vencimento: ${formatDateBR(s.obligations.nextDueDate)}` : "Nenhuma parcela a vencer"} />
         </div>

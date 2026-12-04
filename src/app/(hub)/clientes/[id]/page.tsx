@@ -89,7 +89,7 @@ export default async function ClientePage({ params }: { params: Promise<{ id: st
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Total gasto" value={<Money cents={spent} />} hint="Compras e pedidos em andamento" />
         <Stat label="Pedidos" value={bought.length} hint={`${sum("entregue")} produto(s) comprado(s)`} />
         <Stat label="Em andamento" value={sum("em_andamento")} hint="produto(s)" />

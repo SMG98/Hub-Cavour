@@ -33,7 +33,7 @@ export default async function DesejosPage() {
         <div className="space-y-6">
           {groups.map((g) => (
             <section key={g.type}>
-              <h2 className="mb-2 text-lg font-semibold">
+              <h2 className="mb-2 font-display text-2xl font-semibold text-ink-900">
                 {PRODUCT_TYPE_PLURAL[g.type]} <span className="text-sm font-normal text-stone-500">({g.rows.reduce((n, r) => n + r.item.quantity, 0)})</span>
               </h2>
               <TableWrap>

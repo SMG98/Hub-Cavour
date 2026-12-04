@@ -28,7 +28,7 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
 
       {birthdays.length > 0 && (
         <section className="card mb-4 p-4" aria-label="Aniversariantes do mês">
-          <h2 className="mb-2 text-sm font-semibold">
+          <h2 className="mb-2 text-sm font-display text-xl font-semibold text-ink-900">
             Aniversariantes de <span className="capitalize">{formatMonthBR(today.slice(0, 7)).split("/")[0]}</span>
           </h2>
           <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">

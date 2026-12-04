@@ -54,7 +54,7 @@ export default async function PagamentoPage({ params }: { params: Promise<{ id: 
         </>
       )}
 
-      <h2 className="mt-8 mb-3 text-lg font-semibold">Histórico</h2>
+      <h2 className="mt-8 mb-3 font-display text-2xl font-semibold text-ink-900">Histórico</h2>
       <TableWrap>
         <table className="table">
           <thead><tr><th>Quando</th><th>Ação</th><th>Data pgto.</th><th className="num">Valor</th><th>Forma</th><th>Classificação</th></tr></thead>
