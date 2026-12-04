@@ -155,7 +155,7 @@ export function PayableForm({
 
       <fieldset className="card p-5">
         <legend className="sr-only">Itens</legend>
-        <h2 className="mb-3 font-semibold">Produtos ou serviços</h2>
+        <h2 className="mb-3 font-display text-xl font-semibold text-ink-900">Produtos ou serviços</h2>
         <div className="space-y-3">
           {lines.map((l, i) => (
             <div key={l.key} className="grid grid-cols-2 gap-2 border-b border-stone-100 pb-3 sm:grid-cols-[1fr_6rem_9rem_8rem_auto] sm:items-start sm:border-0 sm:pb-0">
@@ -202,7 +202,7 @@ export function PayableForm({
       <fieldset className="card p-5">
         <legend className="sr-only">Vencimentos</legend>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-semibold">Vencimento e parcelas</h2>
+          <h2 className="font-display text-xl font-semibold text-ink-900">Vencimento e parcelas</h2>
           <div className="flex items-center gap-2 text-sm">
             <span>Dividir igualmente em</span>
             {[2, 3, 4, 6].map((n) => (

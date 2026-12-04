@@ -39,7 +39,7 @@ export default async function ContaPage({ params, searchParams }: { params: Prom
       {sp.salvo && <div role="status" className="alert-ok mb-4">Conta a pagar salva.</div>}
       {sp.pago && <div role="status" className="alert-ok mb-4">Pagamento registrado e lançado no fluxo de caixa.</div>}
 
-      <div className="grid gap-4 sm:grid-cols-4">
+      <div className="stagger grid gap-4 sm:grid-cols-4">
         <Stat label="Total" value={<Money cents={p.totalCents} />} />
         <Stat label="Pago" value={<Money cents={p.paidCents} />} />
         <Stat label="Saldo a pagar" value={<Money cents={p.balanceCents} />} tone={p.overdue ? "negative" : "default"} />

@@ -128,7 +128,7 @@ export function OrderForm({
 
       <fieldset className="card p-5">
         <legend className="sr-only">Produtos</legend>
-        <h2 className="mb-1 font-semibold">Produtos</h2>
+        <h2 className="mb-1 font-display text-xl font-semibold text-ink-900">Produtos</h2>
         <p className="mb-3 text-sm text-stone-600">
           Coloque todos os produtos do mesmo dia num pedido só.{isWish && " Em desejos, o preço é opcional."}
         </p>

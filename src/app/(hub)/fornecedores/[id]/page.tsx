@@ -54,7 +54,7 @@ export default async function FornecedorPage({ params }: { params: Promise<{ id:
       />
       {s.notes && <p className="card mb-6 p-4 text-sm whitespace-pre-line text-stone-700">{s.notes}</p>}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Total em aberto" value={<Money cents={totals.outstandingCents} />} />
         <Stat label="Vencido" tone={totals.overdueCents ? "negative" : "default"} value={<Money cents={totals.overdueCents} />} />
         <Stat label="Próximo vencimento" value={<DateBR iso={totals.nextDueDate} />} />

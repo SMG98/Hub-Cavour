@@ -114,7 +114,7 @@ export default async function ContasAPagarPage({ searchParams }: { searchParams:
 
           {bySupplier.size > 1 && (
             <section className="mt-8">
-              <h2 className="mb-3 text-lg font-semibold">Totais por fornecedor</h2>
+              <h2 className="mb-3 font-display text-2xl font-semibold text-ink-900">Totais por fornecedor</h2>
               <TableWrap>
                 <table className="table">
                   <thead><tr><th>Fornecedor</th><th className="num">Total</th><th className="num">Pago</th><th className="num">Saldo</th><th className="num">Vencido</th></tr></thead>
