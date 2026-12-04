@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #f8f5f1;
+  --color-brand-100: #efe7dd;
+  --color-brand-600: #7a4b2a;
+  --color-brand-700: #633b20;
+  --color-brand-800: #4b2c18;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html { color-scheme: light; }
+body { @apply bg-stone-50 text-stone-900 antialiased; }
+
+@layer components {
+  .label { @apply mb-1 block text-sm font-medium text-stone-800; }
+  .hint { @apply mt-1 text-xs text-stone-500; }
+  .field-error { @apply mt-1 text-sm text-red-700; }
+  .input {
+    @apply block w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-base text-stone-900 shadow-xs
+      placeholder:text-stone-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/30 focus:outline-none sm:text-sm;
+  }
+  .input[aria-invalid="true"] { @apply border-red-600 ring-red-600/20; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-medium whitespace-nowrap
+      transition-colors focus-visible:ring-2 focus-visible:ring-brand-600/40 focus-visible:outline-none disabled:opacity-60;
+  }
+  .btn-primary { @apply bg-brand-700 text-white hover:bg-brand-800; }
+  .btn-secondary { @apply border border-stone-300 bg-white text-stone-800 hover:bg-stone-100; }
+  .btn-danger { @apply border border-red-300 bg-white text-red-700 hover:bg-red-50; }
+  .btn-ghost { @apply text-stone-600 hover:bg-stone-100; }
+  .btn-sm { @apply px-2.5 py-1 text-xs; }
+  .card { @apply rounded-lg border border-stone-200 bg-white; }
+  .alert-error { @apply rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800; }
+  .alert-ok { @apply rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800; }
+  .alert-info { @apply rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900; }
+  .table { @apply w-full text-left text-sm; }
+  .table th { @apply border-b border-stone-200 bg-stone-50 px-3 py-2 text-xs font-semibold tracking-wide text-stone-600 uppercase; }
+  .table td { @apply border-b border-stone-100 px-3 py-2 align-top; }
+  .table tbody tr:hover { @apply bg-stone-50/70; }
+  .num { @apply text-right tabular-nums whitespace-nowrap; }
+  .link { @apply text-brand-700 underline-offset-2 hover:underline; }
+  .badge { @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap; }
+}

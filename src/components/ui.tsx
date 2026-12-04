@@ -1,0 +1,90 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { formatDateBR } from "@/lib/dates";
+import { STATUS_LABELS, type InstallmentStatus } from "@/lib/labels";
+import { formatBRL } from "@/lib/money";
+
+export function PageHeader({ title, description, actions, back }: { title: string; description?: ReactNode; actions?: ReactNode; back?: { href: string; label: string } }) {
+  return (
+    <div className="mb-6">
+      {back && (
+        <Link href={back.href} className="mb-2 inline-block text-sm text-stone-500 hover:text-stone-800">
+          ← {back.label}
+        </Link>
+      )}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+          {description && <div className="mt-1 text-sm text-stone-600">{description}</div>}
+        </div>
+        {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
+      </div>
+    </div>
+  );
+}
+
+export function Money({ cents, className = "", signed = false }: { cents: number | null | undefined; className?: string; signed?: boolean }) {
+  if (cents == null) return <span className={className}>—</span>;
+  const neg = cents < 0;
+  return (
+    <span className={`tabular-nums ${neg ? "text-red-700" : ""} ${className}`}>
+      {signed && cents > 0 ? "+" : ""}
+      {formatBRL(cents)}
+    </span>
+  );
+}
+
+export function DateBR({ iso }: { iso: string | null | undefined }) {
+  return <span className="tabular-nums whitespace-nowrap">{iso ? formatDateBR(iso) : "—"}</span>;
+}
+
+export function Stat({ label, value, hint, tone = "default" }: { label: string; value: ReactNode; hint?: ReactNode; tone?: "default" | "positive" | "negative" | "warning" }) {
+  const toneClass = { default: "", positive: "text-emerald-700", negative: "text-red-700", warning: "text-amber-700" }[tone];
+  return (
+    <div className="card p-4">
+      <div className="text-xs font-medium tracking-wide text-stone-500 uppercase">{label}</div>
+      <div className={`mt-1 text-xl font-semibold tabular-nums ${toneClass}`}>{value}</div>
+      {hint && <div className="mt-1 text-xs text-stone-500">{hint}</div>}
+    </div>
+  );
+}
+
+export function StatusBadge({ status, overdue }: { status: InstallmentStatus; overdue?: boolean }) {
+  const cls = {
+    a_pagar: "bg-stone-100 text-stone-700",
+    parcial: "bg-sky-100 text-sky-800",
+    pago: "bg-emerald-100 text-emerald-800",
+  }[status];
+  return (
+    <span className="inline-flex flex-wrap gap-1">
+      <span className={`badge ${cls}`}>{STATUS_LABELS[status]}</span>
+      {overdue && <span className="badge bg-red-100 text-red-800">Vencido</span>}
+    </span>
+  );
+}
+
+export function EmptyState({ title, description, action }: { title: string; description?: string; action?: ReactNode }) {
+  return (
+    <div className="card flex flex-col items-center px-6 py-10 text-center">
+      <p className="font-medium">{title}</p>
+      {description && <p className="mt-1 max-w-md text-sm text-stone-600">{description}</p>}
+      {action && <div className="mt-4">{action}</div>}
+    </div>
+  );
+}
+
+export function TableWrap({ children }: { children: ReactNode }) {
+  return <div className="card overflow-x-auto">{children}</div>;
+}
+
+export function Section({ title, actions, children }: { title: string; actions?: ReactNode; children: ReactNode }) {
+  return (
+    <section className="mt-8">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-lg font-semibold">{title}</h2>
+        {actions}
+      </div>
+      {children}
+    </section>
+  );
+}
