@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { loginAction } from "@/actions/auth";
+import { CavourLogo } from "@/components/logo";
 import { ActionForm, SubmitButton, TextField } from "@/components/form";
 import { currentUser, hasOwner } from "@/lib/auth";
 
@@ -13,7 +14,7 @@ export default async function LoginPage() {
     <main className="flex min-h-dvh items-center justify-center px-4 py-10">
       <div className="w-full max-w-sm">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-700 font-serif text-2xl text-white">C</div>
+          <CavourLogo className="mx-auto mb-3 h-20 w-auto text-stone-900" />
           <h1 className="text-xl font-semibold">Cavour Hub</h1>
           <p className="text-sm text-stone-500">Acesso restrito ao proprietário</p>
         </div>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { logoutAction } from "@/actions/auth";
+import { CavourLogo } from "@/components/logo";
 import { NavLink } from "@/components/nav";
 import { requireOwner } from "@/lib/auth";
 
@@ -20,7 +21,7 @@ export default async function HubLayout({ children }: { children: React.ReactNod
       <header className="sticky top-0 z-10 border-b border-stone-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-2 sm:px-6">
           <Link href="/" className="flex shrink-0 items-center gap-2 font-semibold">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-700 font-serif text-white">C</span>
+            <CavourLogo className="h-9 w-auto text-stone-900" />
             <span className="hidden sm:inline">Cavour Hub</span>
           </Link>
           <nav aria-label="Áreas" className="-mx-1 flex flex-1 gap-1 overflow-x-auto px-1">
