@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { formatDateBR } from "@/lib/dates";
-import { STATUS_LABELS, type InstallmentStatus } from "@/lib/labels";
+import type { OrderStatus } from "@/db/schema";
+import { ORDER_STATUS_LABELS, STATUS_LABELS, type InstallmentStatus } from "@/lib/labels";
 import { formatBRL } from "@/lib/money";
 
 export function PageHeader({ title, description, actions, back }: { title: string; description?: ReactNode; actions?: ReactNode; back?: { href: string; label: string } }) {
@@ -87,4 +88,13 @@ export function Section({ title, actions, children }: { title: string; actions?:
       {children}
     </section>
   );
+}
+
+export function OrderStatusBadge({ status }: { status: OrderStatus }) {
+  const cls = {
+    entregue: "bg-emerald-100 text-emerald-800",
+    em_andamento: "bg-sky-100 text-sky-800",
+    desejado: "bg-amber-100 text-amber-900",
+  }[status];
+  return <span className={`badge ${cls}`}>{ORDER_STATUS_LABELS[status]}</span>;
 }
