@@ -13,7 +13,7 @@ export default async function LoginPage() {
   if (await currentUser()) redirect("/");
   const configured = hasOwner();
   return (
-    <main className="relative isolate flex min-h-dvh items-start justify-center overflow-hidden bg-[#0a0f1c] px-4 pt-[34dvh] pb-10 lg:items-center lg:justify-end lg:px-0 lg:py-10">
+    <main className="relative isolate flex min-h-dvh items-start justify-center overflow-hidden bg-[#0a0f1c] px-4 pt-[37dvh] pb-10 lg:items-center lg:justify-end lg:px-0 lg:py-10">
       {/* Fachada da loja CAVOUR: faixa no topo no celular (letreiro inteiro à vista), painel à esquerda no computador. */}
       <div
         aria-hidden
@@ -26,7 +26,7 @@ export default async function LoginPage() {
           priority
           placeholder="blur"
           sizes="(min-width: 1024px) 68vw, 100vw"
-          className="object-cover object-[62%_46%] lg:object-[72%_46%]"
+          className="object-cover object-[59%_47%] lg:object-[59%_47%]"
         />
         {/* Véu: no celular funde a base da foto com o fundo escuro; no computador funde a foto com o painel à direita. */}
         <div className="absolute inset-0 bg-linear-to-b from-transparent from-55% to-[#0a0f1c] lg:bg-linear-to-r lg:from-90%" />
