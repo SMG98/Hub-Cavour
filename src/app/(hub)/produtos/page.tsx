@@ -102,14 +102,14 @@ export default async function ProdutosPage({ searchParams }: { searchParams: Pro
                   href={`/produtos/${p.id}`}
                   className="card card-interactive group flex h-full flex-col overflow-hidden focus-visible:ring-4 focus-visible:ring-ink-700/20 focus-visible:outline-none"
                 >
-                  <div className="relative aspect-[4/5] overflow-hidden bg-linear-to-b from-silver-100 to-silver-200">
+                  <div className={`relative aspect-square overflow-hidden border-b border-line ${p.coverPhotoId ? "bg-white" : "bg-linear-to-b from-silver-100 to-silver-200"}`}>
                     {p.coverPhotoId ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={`/api/fotos/${p.coverPhotoId}`}
                         alt={p.name}
                         loading="lazy"
-                        className="size-full object-cover transition-transform duration-700 ease-(--ease-lux) group-hover:scale-[1.04]"
+                        className="size-full object-contain p-5 pb-10 transition-transform duration-700 ease-(--ease-lux) group-hover:scale-[1.04]"
                       />
                     ) : (
                       <div className="grid size-full place-items-center">
