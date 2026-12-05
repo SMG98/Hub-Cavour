@@ -36,8 +36,9 @@ test("botão de som silencia sem pular a abertura e a escolha fica lembrada", as
   const abertura = page.getByTestId("hub-intro");
   await expect(abertura).toBeVisible();
   const botao = abertura.locator(".hub-intro-sound");
-  await expect(botao).toHaveText(/Silenciar|Ativar som/);
-  if ((await botao.textContent()) === "Silenciar") await botao.click();
+  // O clique em "Entrar" libera o áudio, então no Chromium o som toca e o botão oferece silenciar.
+  await expect(botao).toHaveText("Silenciar");
+  await botao.click();
   await expect(botao).toHaveText("Ativar som");
   await expect(abertura).not.toHaveClass(/hub-intro-leave/);
   expect(await page.evaluate(() => localStorage.getItem("cavour_intro_mudo"))).toBe("1");

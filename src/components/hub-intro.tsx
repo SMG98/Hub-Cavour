@@ -24,12 +24,19 @@ export function HubIntro({ name }: { name: string }) {
     document.cookie = `${HUB_INTRO_COOKIE}=; Max-Age=0; path=/; SameSite=Lax`;
     // Menos movimento: o CSS já esconde a abertura, então não há o que esperar.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    playIntroSound();
+    // O som é um extra: se o áudio falhar neste aparelho, a abertura segue normalmente.
+    try {
+      playIntroSound();
+    } catch {
+      /* segue sem som */
+    }
     const sync = window.setTimeout(
       () => setSound(isIntroMuted() ? "off" : isIntroSoundRunning() ? "on" : "blocked"),
       150,
     );
     const leave = window.setTimeout(() => setPhase("leaving"), 3000);
+    // Garantia: some de vez mesmo se o navegador não avisar o fim da animação de saída.
+    const done = window.setTimeout(() => setPhase("done"), 4600);
     const skip = () => {
       stopIntroSound();
       setPhase((p) => (p === "playing" ? "leaving" : p));
@@ -38,6 +45,7 @@ export function HubIntro({ name }: { name: string }) {
     return () => {
       window.clearTimeout(sync);
       window.clearTimeout(leave);
+      window.clearTimeout(done);
       window.removeEventListener("keydown", skip);
     };
   }, []);
@@ -49,7 +57,12 @@ export function HubIntro({ name }: { name: string }) {
       setSound("off");
     } else {
       setIntroMuted(false);
+      // O som é um extra: se o áudio falhar neste aparelho, a abertura segue normalmente.
+    try {
       playIntroSound();
+    } catch {
+      /* segue sem som */
+    }
       setSound("on");
     }
   };

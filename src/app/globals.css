@@ -197,7 +197,8 @@ h1, h2, h3 { text-wrap: balance; }
     radial-gradient(120% 80% at 50% 120%, rgba(195, 200, 210, 0.08), transparent 60%),
     var(--color-ink-950);
   cursor: pointer;
-  animation: hub-intro-in 0.47s ease-out both;
+  /* A segunda animação é a rede de segurança: mesmo se o JavaScript não carregar, a abertura some sozinha. */
+  animation: hub-intro-in 0.47s ease-out both, hub-intro-gone 0.8s ease 3.4s forwards;
 }
 .hub-intro-leave {
   pointer-events: none;
@@ -239,6 +240,7 @@ h1, h2, h3 { text-wrap: balance; }
 }
 .hub-intro-sound:hover { color: #fff; border-color: rgba(255, 255, 255, 0.5); }
 @keyframes hub-intro-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hub-intro-gone { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 @keyframes hub-intro-out { to { opacity: 0; } }
 @keyframes hub-intro-stage-out { to { opacity: 0; transform: scale(1.06); filter: blur(3px); } }
 @keyframes hub-intro-draw { to { stroke-dashoffset: 0; } }
