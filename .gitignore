@@ -12,3 +12,7 @@ next-env.d.ts
 *.tsbuildinfo
 playwright-report/
 test-results/
+
+# Músicas próprias do player (só o LEIA-ME vai para o Git)
+musica/*
+!musica/LEIA-ME.txt

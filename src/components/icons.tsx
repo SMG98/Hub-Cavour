@@ -43,3 +43,18 @@ export const IconCamera = ({ className }: P) => (
 export const IconBox = ({ className }: P) => (
   <svg {...base} className={className}><path d="M3.5 8 12 4l8.5 4v8L12 20l-8.5-4z" /><path d="M3.5 8 12 12l8.5-4" /><path d="M12 12v8" /><path d="m7.8 6 8.5 4.1" /></svg>
 );
+export const IconPlay = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z" /></svg>
+);
+export const IconPause = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}><rect x="6.5" y="5" width="4" height="14" rx="1.2" /><rect x="13.5" y="5" width="4" height="14" rx="1.2" /></svg>
+);
+export const IconNext = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}><path d="M5 6.3v11.4a.9.9 0 0 0 1.4.75l8.4-5.7a.9.9 0 0 0 0-1.5L6.4 5.55A.9.9 0 0 0 5 6.3z" /><rect x="16.5" y="5.5" width="2.6" height="13" rx="1.1" /></svg>
+);
+export const IconVolume = ({ className }: P) => (
+  <svg {...base} className={className}><path d="M4 9.5h3l4.5-4v13L7 14.5H4z" /><path d="M15 9a4 4 0 0 1 0 6" /><path d="M17.6 6.5a7.5 7.5 0 0 1 0 11" /></svg>
+);
+export const IconVolumeOff = ({ className }: P) => (
+  <svg {...base} className={className}><path d="M4 9.5h3l4.5-4v13L7 14.5H4z" /><path d="m15.5 9.5 5 5" /><path d="m20.5 9.5-5 5" /></svg>
+);

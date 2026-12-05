@@ -3,6 +3,7 @@ import Link from "next/link";
 import { logoutAction } from "@/actions/auth";
 import { IconCustomers, IconFinance, IconLogout, IconOverview, IconProducts, IconSuppliers } from "@/components/icons";
 import { HubIntro } from "@/components/hub-intro";
+import { JazzAutoplay, JazzPlayer } from "@/components/jazz-player";
 import { CavourWordmark } from "@/components/logo";
 import { NavLink } from "@/components/nav";
 import { requireOwner } from "@/lib/auth";
@@ -30,6 +31,7 @@ export default async function HubLayout({ children }: { children: React.ReactNod
   return (
     <div className="min-h-dvh lg:flex">
       {justLoggedIn ? <HubIntro name={user.name} /> : null}
+      <JazzAutoplay afterIntro={justLoggedIn} />
       {/* Barra lateral escura no computador; no celular vira barra superior com as áreas roláveis. */}
       <aside className="sticky top-0 z-20 bg-ink-900 text-white shadow-[0_10px_30px_-20px_rgba(5,8,15,0.9)] lg:flex lg:h-dvh lg:w-64 lg:shrink-0 lg:flex-col lg:shadow-none">
         <div
@@ -40,12 +42,15 @@ export default async function HubLayout({ children }: { children: React.ReactNod
           <Link href="/" aria-label="Cavour Hub, visão geral" className="group rounded-md focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:outline-none">
             <CavourWordmark />
           </Link>
-          <form action={logoutAction} className="lg:hidden">
-            <button className="btn btn-sm text-silver-300 hover:bg-white/10 hover:text-white" title={user.email}>
-              <IconLogout className="size-4" />
-              Sair
-            </button>
-          </form>
+          <div className="flex items-center gap-1 lg:hidden">
+            <JazzPlayer variant="compact" />
+            <form action={logoutAction}>
+              <button className="btn btn-sm text-silver-300 hover:bg-white/10 hover:text-white" title={user.email}>
+                <IconLogout className="size-4" />
+                Sair
+              </button>
+            </form>
+          </div>
         </div>
 
         <div className="relative hidden px-6 pb-2 lg:block">
@@ -61,6 +66,10 @@ export default async function HubLayout({ children }: { children: React.ReactNod
             </NavLink>
           ))}
         </nav>
+
+        <div className="relative hidden lg:block">
+          <JazzPlayer variant="sidebar" />
+        </div>
 
         <div className="relative hidden border-t border-white/8 p-4 lg:block">
           <div className="flex items-center gap-3">
