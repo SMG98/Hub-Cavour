@@ -197,39 +197,39 @@ h1, h2, h3 { text-wrap: balance; }
     radial-gradient(120% 80% at 50% 120%, rgba(195, 200, 210, 0.08), transparent 60%),
     var(--color-ink-950);
   cursor: pointer;
-  animation: hub-intro-in 0.35s ease-out both;
+  animation: hub-intro-in 0.47s ease-out both;
 }
 .hub-intro-leave {
   pointer-events: none;
-  animation: hub-intro-out 0.75s var(--ease-lux) both;
+  animation: hub-intro-out 1.01s var(--ease-lux) both;
 }
-.hub-intro-leave .hub-intro-stage { animation: hub-intro-stage-out 0.75s var(--ease-lux) both; }
+.hub-intro-leave .hub-intro-stage { animation: hub-intro-stage-out 1.01s var(--ease-lux) both; }
 .hub-intro-stage { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .hub-intro-shield { width: clamp(96px, 22vmin, 150px); height: auto; overflow: visible; filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.55)); }
-.hub-intro-stroke { animation: hub-intro-fade-out 0.5s ease 1.15s forwards; }
+.hub-intro-stroke { animation: hub-intro-fade-out 0.68s ease 1.55s forwards; }
 .hub-intro-stroke path {
   stroke-dasharray: 1 1; stroke-dashoffset: 1;
-  animation: hub-intro-draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both;
+  animation: hub-intro-draw 1.49s cubic-bezier(0.65, 0, 0.35, 1) 0.14s both;
 }
-.hub-intro-fill { fill-opacity: 0; animation: hub-intro-fill 0.6s ease 0.85s forwards; }
-.hub-intro-sheen { animation: hub-intro-sheen 0.9s var(--ease-lux) 1.2s both; }
+.hub-intro-fill { fill-opacity: 0; animation: hub-intro-fill 0.81s ease 1.15s forwards; }
+.hub-intro-sheen { animation: hub-intro-sheen 1.22s var(--ease-lux) 1.62s both; }
 .hub-intro-name {
   margin-top: 1.6rem; color: #fff; font-weight: 500;
   font-size: clamp(1.6rem, 5vmin, 2.4rem); letter-spacing: 0.32em; padding-left: 0.32em;
-  animation: hub-intro-name 0.9s var(--ease-lux) 0.95s both;
+  animation: hub-intro-name 1.22s var(--ease-lux) 1.28s both;
 }
 .hub-intro-rule {
   display: block; margin-top: 0.85rem; height: 1px; width: 9rem;
   background: linear-gradient(90deg, transparent, var(--color-silver-300), transparent);
-  transform-origin: center; animation: hub-intro-rule 0.8s var(--ease-lux) 1.2s both;
+  transform-origin: center; animation: hub-intro-rule 1.08s var(--ease-lux) 1.62s both;
 }
 .hub-intro-hub {
   margin-top: 0.7rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.75em; padding-left: 0.75em;
-  color: var(--color-silver-400); animation: enter-soft 0.6s ease 1.35s both;
+  color: var(--color-silver-400); animation: enter-soft 0.81s ease 1.82s both;
 }
 .hub-intro-greeting {
   margin-top: 1.8rem; font-size: 1.15rem; font-style: italic; color: var(--color-silver-300);
-  animation: enter 0.7s var(--ease-lux) 1.45s both;
+  animation: enter 0.94s var(--ease-lux) 1.96s both;
 }
 @keyframes hub-intro-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes hub-intro-out { to { opacity: 0; } }

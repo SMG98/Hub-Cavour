@@ -15,7 +15,7 @@ test("abertura aparece só depois do login e libera o painel", async ({ page }) 
   await entrar(page);
   const abertura = page.getByTestId("hub-intro");
   await expect(abertura).toBeVisible();
-  await expect(abertura).toHaveCount(0, { timeout: 6000 });
+  await expect(abertura).toHaveCount(0, { timeout: 8000 });
   await expect(page.getByRole("heading", { name: "Visão geral" })).toBeVisible();
 
   await page.reload();
