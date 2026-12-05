@@ -92,9 +92,9 @@ export function PhotoManager({ productId, productName, photos }: { productId: nu
     <div className="space-y-3">
       <input ref={input} type="file" accept="image/*" multiple className="sr-only" aria-label="Escolher fotos" onChange={(e) => upload(e.target.files)} data-testid="photo-input" />
       {current ? (
-        <div className="card group relative aspect-square overflow-hidden bg-silver-100">
+        <div className="card group relative aspect-square overflow-hidden bg-white">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img key={current.id} src={`/api/fotos/${current.id}`} alt={productName} className="size-full animate-enter-soft object-cover" />
+          <img key={current.id} src={`/api/fotos/${current.id}`} alt={productName} className="size-full animate-enter-soft object-contain p-4 sm:p-6" />
           {current.id === photos[0].id && <span className="badge absolute top-3 left-3 bg-ink-900/85 text-white ring-white/10">Capa</span>}
         </div>
       ) : (
@@ -117,10 +117,10 @@ export function PhotoManager({ productId, productName, photos }: { productId: nu
                 type="button"
                 onClick={() => { setSelected(p.id); setArmed(false); }}
                 aria-label={`Ver foto ${i + 1}`}
-                className={`block aspect-square w-full overflow-hidden rounded-lg border-2 transition-colors ${p.id === current?.id ? "border-ink-900" : "border-transparent hover:border-silver-300"}`}
+                className={`block aspect-square w-full overflow-hidden rounded-lg border-2 bg-white transition-colors ${p.id === current?.id ? "border-ink-900" : "border-transparent hover:border-silver-300"}`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/api/fotos/${p.id}`} alt="" loading="lazy" className="size-full object-cover" />
+                <img src={`/api/fotos/${p.id}`} alt="" loading="lazy" className="size-full object-contain p-1" />
               </button>
             </li>
           ))}
@@ -148,6 +148,7 @@ export function PhotoManager({ productId, productName, photos }: { productId: nu
           </span>
         )}
       </div>
+      <p className="hint">A foto aparece inteira, sem cortes, em qualquer formato. Fica mais bonito com fundo branco.</p>
       {error && <p role="alert" className="field-error">{error}</p>}
     </div>
   );
