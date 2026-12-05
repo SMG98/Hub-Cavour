@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import { loginAction } from "@/actions/auth";
+import { IntroSoundPrimer } from "@/components/intro-sound-primer";
 import { CavourLogo } from "@/components/logo";
 import { ActionForm, SubmitButton, TextField } from "@/components/form";
 import { currentUser, hasOwner } from "@/lib/auth";
@@ -42,6 +43,8 @@ export default async function LoginPage() {
               </p>
             </div>
             {configured ? (
+              <>
+              <IntroSoundPrimer />
               <ActionForm action={loginAction} ariaLabel="Entrar">
                 <TextField
                   name="email"
@@ -60,6 +63,7 @@ export default async function LoginPage() {
                 />
                 <SubmitButton>Entrar</SubmitButton>
               </ActionForm>
+              </>
             ) : (
               <div className="space-y-2 text-sm">
                 <p className="font-medium">Nenhum proprietário configurado.</p>

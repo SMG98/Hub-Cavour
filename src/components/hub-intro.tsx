@@ -3,10 +3,12 @@
 import { useEffect, useState } from "react";
 import { CAVOUR_SHIELD_PATH } from "@/components/logo";
 import { HUB_INTRO_COOKIE } from "@/lib/hub-intro";
+import { isIntroMuted, isIntroSoundRunning, playIntroSound, setIntroMuted, stopIntroSound } from "@/lib/intro-sound";
 
 /**
  * Abertura do hub logo após o login: o brasão se desenha em traço prateado, ganha preenchimento e um brilho,
  * CAVOUR e HUB surgem e a cortina se abre para o painel (4 s no total).
+ * Tem som próprio (src/lib/intro-sound.ts), com botão para silenciar que fica lembrado neste navegador.
  * Só aparece uma vez (o cookie do login é apagado aqui). Clique ou qualquer tecla pula.
  * Quem pede menos movimento no sistema não vê nada (o CSS esconde a abertura e o painel aparece direto).
  */
@@ -15,19 +17,42 @@ const SHIELD_STROKES = CAVOUR_SHIELD_PATH.split(/(?=M)/);
 
 export function HubIntro({ name }: { name: string }) {
   const [phase, setPhase] = useState<"playing" | "leaving" | "done">("playing");
+  // "off": silenciado pela pessoa; "blocked": navegador não deixou tocar sozinho; "on": tocando.
+  const [sound, setSound] = useState<"on" | "off" | "blocked">("off");
 
   useEffect(() => {
     document.cookie = `${HUB_INTRO_COOKIE}=; Max-Age=0; path=/; SameSite=Lax`;
     // Menos movimento: o CSS já esconde a abertura, então não há o que esperar.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    playIntroSound();
+    const sync = window.setTimeout(
+      () => setSound(isIntroMuted() ? "off" : isIntroSoundRunning() ? "on" : "blocked"),
+      150,
+    );
     const leave = window.setTimeout(() => setPhase("leaving"), 3000);
-    const skip = () => setPhase((p) => (p === "playing" ? "leaving" : p));
+    const skip = () => {
+      stopIntroSound();
+      setPhase((p) => (p === "playing" ? "leaving" : p));
+    };
     window.addEventListener("keydown", skip);
     return () => {
+      window.clearTimeout(sync);
       window.clearTimeout(leave);
       window.removeEventListener("keydown", skip);
     };
   }, []);
+
+  const toggleSound = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (sound === "on") {
+      setIntroMuted(true);
+      setSound("off");
+    } else {
+      setIntroMuted(false);
+      playIntroSound();
+      setSound("on");
+    }
+  };
 
   if (phase === "done") return null;
   const firstName = name.trim().split(/\s+/)[0];
@@ -37,7 +62,10 @@ export function HubIntro({ name }: { name: string }) {
       aria-hidden
       data-testid="hub-intro"
       className={`hub-intro ${phase === "leaving" ? "hub-intro-leave" : ""}`}
-      onClick={() => setPhase("leaving")}
+      onClick={() => {
+        stopIntroSound();
+        setPhase("leaving");
+      }}
       onAnimationEnd={(e) => {
         if (e.target === e.currentTarget && phase === "leaving") setPhase("done");
       }}
@@ -75,6 +103,10 @@ export function HubIntro({ name }: { name: string }) {
         <p className="hub-intro-hub">HUB</p>
         {firstName ? <p className="hub-intro-greeting font-display">Bem-vindo, {firstName}</p> : null}
       </div>
+
+      <button type="button" onClick={toggleSound} className="hub-intro-sound" tabIndex={-1}>
+        {sound === "on" ? "Silenciar" : "Ativar som"}
+      </button>
     </div>
   );
 }
