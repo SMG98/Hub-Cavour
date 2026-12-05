@@ -1,6 +1,8 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { HUB_INTRO_COOKIE } from "@/lib/hub-intro";
 import { getSession, verifyCredentials } from "@/lib/auth";
 import type { FormState } from "@/lib/form-state";
 
@@ -19,6 +21,8 @@ export async function loginAction(_: FormState, fd: FormData): Promise<FormState
   session.userId = user.id;
   session.issuedAt = Date.now();
   await session.save();
+  // Marca que o próximo carregamento do hub deve abrir com a animação de entrada (só logo após o login).
+  (await cookies()).set(HUB_INTRO_COOKIE, "1", { path: "/", maxAge: 60, sameSite: "lax" });
   redirect("/");
 }
 
