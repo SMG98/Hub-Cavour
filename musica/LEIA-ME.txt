@@ -1,0 +1,11 @@
+MÚSICAS DO HUB CAVOUR
+=====================
+
+Coloque aqui os seus próprios arquivos de música (MP3, M4A, AAC, OGG, WAV ou FLAC).
+Eles aparecem no player do hub, antes das faixas da banda da casa, em ordem alfabética.
+O nome do arquivo vira o nome da faixa (ex.: "01 Fim de tarde.mp3").
+
+Depois de colocar os arquivos, é só recarregar a página do hub (Cmd + R).
+
+Use apenas músicas que você tem direito de usar (compradas para uso pessoal,
+domínio público ou com licença livre). Estes arquivos NÃO vão para o GitHub.

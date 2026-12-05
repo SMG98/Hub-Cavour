@@ -10,25 +10,13 @@
  * login (primeIntroSound) e reaproveitado na abertura. Se o navegador recusar, a abertura segue em silêncio.
  */
 
+import { getAudioContext, isAudioRunning } from "@/lib/audio-context";
+
 const MUTE_KEY = "cavour_intro_mudo";
 
-type Win = Window & { webkitAudioContext?: typeof AudioContext };
-
-let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 
-function getContext(): AudioContext | null {
-  if (typeof window === "undefined") return null;
-  if (ctx) return ctx;
-  const Ctor = window.AudioContext ?? (window as Win).webkitAudioContext;
-  if (!Ctor) return null;
-  try {
-    ctx = new Ctor();
-  } catch {
-    return null;
-  }
-  return ctx;
-}
+const getContext = getAudioContext;
 
 export function isIntroMuted() {
   try {
@@ -154,11 +142,12 @@ export function playIntroSound(): boolean {
 
 /** O navegador está de fato tocando? (pode ter recusado por falta de gesto) */
 export function isIntroSoundRunning() {
-  return ctx?.state === "running";
+  return isAudioRunning();
 }
 
 /** Abaixa o som rapidamente (ao pular a abertura ou silenciar). */
 export function stopIntroSound() {
+  const ctx = getAudioContext();
   if (!ctx || !master) return;
   const now = ctx.currentTime;
   master.gain.cancelScheduledValues(now);
