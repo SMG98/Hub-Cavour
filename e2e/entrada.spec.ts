@@ -30,3 +30,15 @@ test("quem pede menos movimento vai direto ao painel", async ({ browser }) => {
   await expect(page.getByTestId("hub-intro")).toBeHidden();
   await page.close();
 });
+
+test("botão de som silencia sem pular a abertura e a escolha fica lembrada", async ({ page }) => {
+  await entrar(page);
+  const abertura = page.getByTestId("hub-intro");
+  await expect(abertura).toBeVisible();
+  const botao = abertura.locator(".hub-intro-sound");
+  await expect(botao).toHaveText(/Silenciar|Ativar som/);
+  if ((await botao.textContent()) === "Silenciar") await botao.click();
+  await expect(botao).toHaveText("Ativar som");
+  await expect(abertura).not.toHaveClass(/hub-intro-leave/);
+  expect(await page.evaluate(() => localStorage.getItem("cavour_intro_mudo"))).toBe("1");
+});
