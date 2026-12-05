@@ -6,7 +6,7 @@ import { HUB_INTRO_COOKIE } from "@/lib/hub-intro";
 
 /**
  * Abertura do hub logo após o login: o brasão se desenha em traço prateado, ganha preenchimento e um brilho,
- * CAVOUR e HUB surgem e a cortina se abre para o painel (cerca de 3 s no total).
+ * CAVOUR e HUB surgem e a cortina se abre para o painel (4 s no total).
  * Só aparece uma vez (o cookie do login é apagado aqui). Clique ou qualquer tecla pula.
  * Quem pede menos movimento no sistema não vê nada (o CSS esconde a abertura e o painel aparece direto).
  */
@@ -20,7 +20,7 @@ export function HubIntro({ name }: { name: string }) {
     document.cookie = `${HUB_INTRO_COOKIE}=; Max-Age=0; path=/; SameSite=Lax`;
     // Menos movimento: o CSS já esconde a abertura, então não há o que esperar.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const leave = window.setTimeout(() => setPhase("leaving"), 2200);
+    const leave = window.setTimeout(() => setPhase("leaving"), 3000);
     const skip = () => setPhase((p) => (p === "playing" ? "leaving" : p));
     window.addEventListener("keydown", skip);
     return () => {
