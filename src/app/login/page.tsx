@@ -13,11 +13,11 @@ export default async function LoginPage() {
   if (await currentUser()) redirect("/");
   const configured = hasOwner();
   return (
-    <main className="relative isolate flex min-h-dvh items-start justify-center overflow-hidden bg-[#0a0f1c] px-4 pt-[36dvh] pb-10 lg:items-center lg:justify-end lg:px-0 lg:py-10">
+    <main className="relative isolate flex min-h-dvh items-start justify-center overflow-hidden bg-[#0a0f1c] px-4 pt-[34dvh] pb-10 lg:items-center lg:justify-end lg:px-0 lg:py-10">
       {/* Fachada da loja CAVOUR: faixa no topo no celular (letreiro inteiro à vista), painel à esquerda no computador. */}
       <div
         aria-hidden
-        className="absolute inset-x-0 top-0 -z-10 h-[46dvh] lg:inset-y-0 lg:right-auto lg:h-auto lg:w-[62%]"
+        className="absolute inset-x-0 top-0 -z-10 h-[40dvh] lg:inset-y-0 lg:right-auto lg:h-auto lg:w-[68%]"
       >
         <Image
           src={fundo}
@@ -25,13 +25,13 @@ export default async function LoginPage() {
           fill
           priority
           placeholder="blur"
-          sizes="(min-width: 1024px) 62vw, 100vw"
-          className="object-cover object-[51%_36%] lg:object-[52%_36%]"
+          sizes="(min-width: 1024px) 68vw, 100vw"
+          className="object-cover object-[62%_46%] lg:object-[72%_46%]"
         />
         {/* Véu: no celular funde a base da foto com o fundo escuro; no computador funde a foto com o painel à direita. */}
-        <div className="absolute inset-0 bg-linear-to-b from-transparent from-55% to-[#0a0f1c] lg:bg-linear-to-r lg:from-85%" />
+        <div className="absolute inset-0 bg-linear-to-b from-transparent from-55% to-[#0a0f1c] lg:bg-linear-to-r lg:from-90%" />
       </div>
-      <div className="flex w-full justify-center lg:w-[38%]">
+      <div className="flex w-full justify-center lg:w-[32%]">
         <div className="w-full max-w-sm">
           <div className="rounded-2xl bg-white p-7 shadow-2xl shadow-black/50">
             <div className="mb-6 text-center">
