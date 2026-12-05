@@ -34,3 +34,12 @@ export const IconBack = ({ className }: P) => (
 export const IconCalendar = ({ className }: P) => (
   <svg {...base} className={className}><rect x="3.5" y="5" width="17" height="15.5" rx="2" /><path d="M3.5 9.5h17" /><path d="M8 3v4" /><path d="M16 3v4" /></svg>
 );
+export const IconProducts = ({ className }: P) => (
+  <svg {...base} className={className}><path d="M3.5 11.8V5a1.5 1.5 0 0 1 1.5-1.5h6.8l8.4 8.4a1.6 1.6 0 0 1 0 2.2l-6.4 6.4a1.6 1.6 0 0 1-2.2 0z" /><circle cx="8.2" cy="8.2" r="1.6" /></svg>
+);
+export const IconCamera = ({ className }: P) => (
+  <svg {...base} className={className}><path d="M4.5 7.5h3l1.6-2.5h5.8l1.6 2.5h3a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18V9a1.5 1.5 0 0 1 1.5-1.5z" /><circle cx="12" cy="13" r="3.5" /></svg>
+);
+export const IconBox = ({ className }: P) => (
+  <svg {...base} className={className}><path d="M3.5 8 12 4l8.5 4v8L12 20l-8.5-4z" /><path d="M3.5 8 12 12l8.5-4" /><path d="M12 12v8" /><path d="m7.8 6 8.5 4.1" /></svg>
+);

@@ -10,12 +10,15 @@ import {
 import { isValidISODate } from "@/lib/dates";
 import { DomainError, invalid, NotFoundError, cleanMultiline, cleanText, nowISO } from "@/lib/errors";
 import { MAX_AMOUNT_CENTS } from "@/modules/financeiro/ledger";
+import { recomputeStock, syncOrderStock } from "@/modules/produtos/stock";
 
 export type OrderItemInput = {
   productType: string;
   description?: string | null;
   quantity: number | null;
   unitPriceCents: number | null;
+  /** Variação do catálogo (opcional). Define o tipo de produto e dá baixa no estoque. */
+  variantId?: number | null;
 };
 
 export type OrderInput = {
@@ -35,6 +38,8 @@ export type OrderItem = {
   quantity: number;
   unitPriceCents: number | null;
   totalCents: number;
+  productId: number | null;
+  variantId: number | null;
 };
 
 export type Order = {
@@ -77,8 +82,19 @@ function normalize(db: DB, input: OrderInput, currentCustomerId?: number) {
   const priceRequired = status !== "desejado";
   const items: Omit<OrderItem, "id">[] = [];
   if (!input.items.length) errors.items = "Adicione pelo menos um produto.";
+  const variantStmt = db.$client.prepare(
+    `SELECT v.id, v.product_id AS productId, p.category FROM product_variants v JOIN products p ON p.id = v.product_id WHERE v.id = ?`,
+  );
   input.items.forEach((it, i) => {
     let ok = true;
+    let link: { id: number; productId: number; category: ProductType } | undefined;
+    if (it.variantId != null) {
+      link = Number.isInteger(it.variantId) ? (variantStmt.get(it.variantId) as typeof link) : undefined;
+      if (!link) {
+        errors[`items.${i}.variantId`] = "Produto do catálogo não encontrado.";
+        ok = false;
+      } else it = { ...it, productType: link.category };
+    }
     if (!PRODUCT_TYPES.includes(it.productType as ProductType)) {
       errors[`items.${i}.productType`] = "Escolha o produto.";
       ok = false;
@@ -105,6 +121,8 @@ function normalize(db: DB, input: OrderInput, currentCustomerId?: number) {
         quantity: it.quantity!,
         unitPriceCents: price ?? null,
         totalCents: price ? price * it.quantity! : 0,
+        productId: link?.productId ?? null,
+        variantId: link?.id ?? null,
       });
     }
   });
@@ -125,11 +143,11 @@ function normalize(db: DB, input: OrderInput, currentCustomerId?: number) {
 
 function insertItems(db: DB, orderId: number, items: Omit<OrderItem, "id">[]) {
   const stmt = db.$client.prepare(
-    `INSERT INTO customer_order_items (order_id, position, product_type, description, quantity, unit_price_cents, total_cents)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO customer_order_items (order_id, position, product_type, description, quantity, unit_price_cents, total_cents, product_id, variant_id)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   );
   for (const it of items)
-    stmt.run(orderId, it.position, it.productType, it.description, it.quantity, it.unitPriceCents, it.totalCents);
+    stmt.run(orderId, it.position, it.productType, it.description, it.quantity, it.unitPriceCents, it.totalCents, it.productId, it.variantId);
 }
 
 export function createOrder(db: DB, input: OrderInput): number {
@@ -143,6 +161,7 @@ export function createOrder(db: DB, input: OrderInput): number {
       .run(o.customerId, o.orderDate, o.status, o.channel, o.notes, o.totalCents);
     const id = Number(r.lastInsertRowid);
     insertItems(db, id, o.items);
+    syncOrderStock(db, id);
     return id;
   })();
 }
@@ -160,6 +179,7 @@ export function updateOrder(db: DB, id: number, input: OrderInput) {
       .run(o.customerId, o.orderDate, o.status, o.channel, o.notes, o.totalCents, nowISO(), id);
     db.$client.prepare("DELETE FROM customer_order_items WHERE order_id = ?").run(id);
     insertItems(db, id, o.items);
+    syncOrderStock(db, id);
   })();
 }
 
@@ -170,14 +190,20 @@ export function setOrderStatus(db: DB, id: number, status: string) {
   if (!current) throw new NotFoundError("Pedido não encontrado.");
   if (status !== "desejado" && current.items.some((i) => i.unitPriceCents == null))
     throw new DomainError("Informe o preço de todos os produtos antes de marcar como compra. Use “Editar”.");
-  db.$client
-    .prepare("UPDATE customer_orders SET status = ?, updated_at = ? WHERE id = ?")
-    .run(status, nowISO(), id);
+  db.$client.transaction(() => {
+    db.$client.prepare("UPDATE customer_orders SET status = ?, updated_at = ? WHERE id = ?").run(status, nowISO(), id);
+    syncOrderStock(db, id);
+  })();
 }
 
 export function deleteOrder(db: DB, id: number) {
-  const r = db.$client.prepare("DELETE FROM customer_orders WHERE id = ?").run(id);
-  if (!r.changes) throw new NotFoundError("Pedido não encontrado.");
+  db.$client.transaction(() => {
+    // As baixas de estoque do pedido somem junto (cascata); o saldo das variações é refeito.
+    const variants = (db.$client.prepare("SELECT variant_id AS v FROM stock_movements WHERE order_id = ?").all(id) as { v: number }[]).map((r) => r.v);
+    const r = db.$client.prepare("DELETE FROM customer_orders WHERE id = ?").run(id);
+    if (!r.changes) throw new NotFoundError("Pedido não encontrado.");
+    recomputeStock(db, variants);
+  })();
 }
 
 function attachItems(db: DB, orders: Omit<Order, "items">[]): Order[] {
@@ -186,7 +212,8 @@ function attachItems(db: DB, orders: Omit<Order, "items">[]): Order[] {
   const rows = db.$client
     .prepare(
       `SELECT id, order_id AS orderId, position, product_type AS productType, description, quantity,
-         unit_price_cents AS unitPriceCents, total_cents AS totalCents
+         unit_price_cents AS unitPriceCents, total_cents AS totalCents,
+         product_id AS productId, variant_id AS variantId
        FROM customer_order_items WHERE order_id IN (${ids.map(() => "?").join(",")}) ORDER BY position`,
     )
     .all(...ids) as (OrderItem & { orderId: number })[];

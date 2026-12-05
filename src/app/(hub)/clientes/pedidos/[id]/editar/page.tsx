@@ -6,6 +6,7 @@ import { getDb } from "@/db/client";
 import { centsToInput } from "@/lib/money";
 import { listActiveCustomers } from "@/modules/clientes/customers";
 import { getOrder } from "@/modules/clientes/orders";
+import { catalogOptions } from "@/modules/produtos/products";
 
 export const metadata = { title: "Editar pedido" };
 
@@ -22,6 +23,7 @@ export default async function EditarPedidoPage({ params }: { params: Promise<{ i
       <OrderForm
         action={updateOrderAction}
         customers={customers}
+        catalog={catalogOptions(db, o.items.map((i) => i.variantId).filter((v): v is number => v != null))}
         isEdit
         initial={{
           id: o.id,
@@ -31,6 +33,7 @@ export default async function EditarPedidoPage({ params }: { params: Promise<{ i
           channel: o.channel ?? "",
           notes: o.notes ?? "",
           items: o.items.map((i) => ({
+            variantId: i.variantId ? String(i.variantId) : "",
             productType: i.productType,
             description: i.description ?? "",
             quantity: String(i.quantity),

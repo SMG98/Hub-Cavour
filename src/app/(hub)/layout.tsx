@@ -1,18 +1,19 @@
 import Link from "next/link";
 import { logoutAction } from "@/actions/auth";
-import { IconCustomers, IconFinance, IconLogout, IconOverview, IconSuppliers } from "@/components/icons";
+import { IconCustomers, IconFinance, IconLogout, IconOverview, IconProducts, IconSuppliers } from "@/components/icons";
 import { CavourWordmark } from "@/components/logo";
 import { NavLink } from "@/components/nav";
 import { requireOwner } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
-/** Casca compartilhada do hub. Novas áreas entram aqui ao lado de Financeiro, Fornecedores e Clientes. */
+/** Casca compartilhada do hub. Novas áreas entram aqui ao lado de Financeiro, Fornecedores, Clientes e Produtos. */
 const AREAS = [
   { href: "/", label: "Visão geral", exact: true, icon: <IconOverview /> },
   { href: "/financeiro", label: "Financeiro", icon: <IconFinance /> },
   { href: "/fornecedores", label: "Fornecedores", icon: <IconSuppliers /> },
   { href: "/clientes", label: "Clientes", icon: <IconCustomers /> },
+  { href: "/produtos", label: "Produtos", icon: <IconProducts /> },
 ];
 
 function initials(name: string) {

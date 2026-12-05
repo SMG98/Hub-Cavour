@@ -59,7 +59,7 @@ export async function archiveCustomerAction(_: FormState, fd: FormData): Promise
   return state;
 }
 
-type RawItem = { productType?: string; description?: string; quantity?: string; unitPrice?: string };
+type RawItem = { variantId?: string; productType?: string; description?: string; quantity?: string; unitPrice?: string };
 
 function orderInput(fd: FormData): OrderInput {
   let raw: RawItem[];
@@ -78,7 +78,9 @@ function orderInput(fd: FormData): OrderInput {
     items: raw.map((r) => {
       const q = String(r.quantity ?? "").trim();
       const price = String(r.unitPrice ?? "").trim();
+      const v = String(r.variantId ?? "").trim();
       return {
+        variantId: v ? (/^\d+$/.test(v) ? Number(v) : NaN) : null,
         productType: String(r.productType ?? ""),
         description: String(r.description ?? ""),
         quantity: /^\d+$/.test(q) ? Number(q) : null,

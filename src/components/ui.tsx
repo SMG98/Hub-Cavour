@@ -106,3 +106,16 @@ export function OrderStatusBadge({ status }: { status: OrderStatus }) {
   }[status];
   return <span className={`badge ${cls}`}>{ORDER_STATUS_LABELS[status]}</span>;
 }
+
+/** Selo de estoque: zerado (vermelho), baixo (âmbar) ou quantidade. */
+export function StockBadge({ stock, threshold, suffix = "" }: { stock: number; threshold: number; suffix?: string }) {
+  if (stock <= 0) return <span className="badge bg-red-100 text-red-800 tabular-nums">{stock < 0 ? `${stock}${suffix}` : "Esgotado"}</span>;
+  if (threshold > 0 && stock <= threshold) return <span className="badge bg-amber-100 text-amber-900 tabular-nums">{stock}{suffix} · baixo</span>;
+  return <span className="badge bg-emerald-50 text-emerald-800 tabular-nums">{stock}{suffix}</span>;
+}
+
+/** "69,5%" com uma casa. */
+export function Percent({ value, className = "" }: { value: number | null | undefined; className?: string }) {
+  if (value == null) return <span className={className}>—</span>;
+  return <span className={`tabular-nums ${value < 0 ? "text-red-700" : ""} ${className}`}>{value.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%</span>;
+}

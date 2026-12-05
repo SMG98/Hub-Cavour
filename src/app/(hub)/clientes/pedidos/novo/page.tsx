@@ -5,6 +5,7 @@ import { getDb } from "@/db/client";
 import { ORDER_STATUSES, type OrderStatus } from "@/db/schema";
 import { todayISO } from "@/lib/dates";
 import { listActiveCustomers } from "@/modules/clientes/customers";
+import { catalogOptions } from "@/modules/produtos/products";
 
 export const metadata = { title: "Novo pedido" };
 
@@ -20,6 +21,7 @@ export default async function NovoPedidoPage({ searchParams }: { searchParams: P
       <OrderForm
         action={createOrderAction}
         customers={customers}
+        catalog={catalogOptions(getDb())}
         initial={{ customerId, orderDate: todayISO(), status, channel: "", notes: "", items: [] }}
       />
     </div>
