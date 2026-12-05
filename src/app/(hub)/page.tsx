@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getDb } from "@/db/client";
-import { IconArrow, IconCustomers, IconFinance, IconSuppliers } from "@/components/icons";
+import { IconArrow, IconCustomers, IconFinance, IconProducts, IconSuppliers } from "@/components/icons";
 import { CavourLogo } from "@/components/logo";
 import { DateBR, Money, Section, Stat, TableWrap } from "@/components/ui";
 import { requireOwner } from "@/lib/auth";
@@ -9,6 +9,7 @@ import { TIME_ZONE, addDays, currentMonth, formatMonthBR, monthRange, todayISO }
 import { openObligations } from "@/modules/contas-a-pagar/payables";
 import { computeSummary } from "@/modules/financeiro/summary";
 import { customerOverview } from "@/modules/clientes/customers";
+import { catalogOverview } from "@/modules/produtos/products";
 
 export const metadata = { title: "Visão geral" };
 
@@ -63,6 +64,7 @@ export default async function HomePage() {
   const dueSoonCents = due.reduce((t, r) => t + r.outstandingCents, 0);
   const list = due.slice(0, 8);
   const cs = customerOverview(db);
+  const ps = catalogOverview(db);
   const firstName = user.name.trim().split(/\s+/)[0];
 
   return (
@@ -82,7 +84,7 @@ export default async function HomePage() {
         </dl>
       </section>
 
-      <div className="stagger mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <div className="stagger mt-8 grid gap-5 md:grid-cols-2 2xl:grid-cols-4">
         <ModuleCard href="/financeiro" icon={<IconFinance />} title="Financeiro" kicker={formatMonthBR(month)} cta="Fluxo de caixa, pró-labore e contas">
           <dl className="grid grid-cols-3 gap-3">
             <div><dt className="text-xs text-stone-500">Entradas</dt><dd className="mt-0.5 font-semibold text-ink-900"><Money cents={s.receiptsCents} /></dd></div>
@@ -98,6 +100,13 @@ export default async function HomePage() {
             <div><dt className="text-xs text-stone-500">Clientes</dt><dd className="mt-0.5 font-semibold text-ink-900">{cs.customers}</dd></div>
             <div><dt className="text-xs text-stone-500">Em andamento</dt><dd className="mt-0.5 font-semibold text-ink-900">{cs.inProgress}</dd></div>
             <div><dt className="text-xs text-stone-500">Desejos</dt><dd className="mt-0.5 font-semibold text-ink-900">{cs.wished}</dd></div>
+          </dl>
+        </ModuleCard>
+        <ModuleCard href="/produtos" icon={<IconProducts />} title="Produtos" cta="Catálogo, fotos e estoque">
+          <dl className="grid grid-cols-3 gap-3">
+            <div><dt className="text-xs text-stone-500">Modelos</dt><dd className="mt-0.5 font-semibold text-ink-900">{ps.products}</dd></div>
+            <div><dt className="text-xs text-stone-500">Peças</dt><dd className="mt-0.5 font-semibold text-ink-900">{ps.pieces}</dd></div>
+            <div><dt className="text-xs text-stone-500">Repor</dt><dd className={`mt-0.5 font-semibold ${ps.lowVariants + ps.outVariants ? "text-amber-700" : "text-ink-900"}`}>{ps.lowVariants + ps.outVariants}</dd></div>
           </dl>
         </ModuleCard>
       </div>

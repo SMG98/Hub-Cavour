@@ -1,4 +1,4 @@
-import type { MovementKind, OrderStatus, PaymentMethod, ProductType, SalesChannel } from "@/db/schema";
+import type { MovementKind, OrderStatus, PaymentMethod, ProductType, SalesChannel, StockMovementKind } from "@/db/schema";
 
 export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
   pix: "PIX",
@@ -58,4 +58,30 @@ export const SALES_CHANNEL_LABELS: Record<SalesChannel, string> = {
   instagram: "Instagram",
   b2c: "B2C",
   outro: "Outro",
+};
+
+export const STOCK_MOVEMENT_LABELS: Record<StockMovementKind, string> = {
+  inicial: "Estoque inicial",
+  entrada: "Entrada",
+  saida: "Saída",
+  ajuste: "Ajuste por contagem",
+  venda: "Venda",
+};
+
+/** Prefixo do código automático (SKU) por categoria. */
+export const SKU_PREFIX: Record<ProductType, string> = {
+  sapato: "SAP",
+  cinto: "CIN",
+  carteira: "CAR",
+  mochila: "MOC",
+  mala_de_terno: "MAL",
+};
+
+/** Sugestão de grade ao gerar variações. */
+export const DEFAULT_SIZES: Record<ProductType, string> = {
+  sapato: "38, 39, 40, 41, 42, 43, 44",
+  cinto: "90, 95, 100, 105, 110",
+  carteira: "",
+  mochila: "",
+  mala_de_terno: "",
 };

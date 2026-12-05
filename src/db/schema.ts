@@ -319,9 +319,115 @@ export const customerOrderItems = sqliteTable(
     /** Opcional em desejos; obrigatório em compras. */
     unitPriceCents: integer("unit_price_cents"),
     totalCents: integer("total_cents").notNull().default(0),
+    /** Vínculo opcional com o catálogo. Itens antigos (só texto) ficam sem vínculo. */
+    productId: integer("product_id").references(() => products.id, { onDelete: "set null" }),
+    variantId: integer("variant_id").references(() => productVariants.id, { onDelete: "set null" }),
   },
   (t) => [
     index("customer_order_items_order").on(t.orderId),
+    index("customer_order_items_product").on(t.productId),
+    index("customer_order_items_variant").on(t.variantId),
     check("customer_order_items_qty_positive", sql`${t.quantity} > 0`),
+  ],
+);
+
+// ---------------------------------------------------------------------------
+// Produtos (catálogo da marca)
+
+/** Produto da marca. A categoria usa os mesmos tipos dos pedidos de clientes. */
+export const products = sqliteTable(
+  "products",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    category: text("category", { enum: PRODUCT_TYPES }).notNull(),
+    name: text("name").notNull(),
+    /** Código interno (ex.: SAP-0001). Único, sem diferenciar maiúsculas. */
+    sku: text("sku").notNull(),
+    collection: text("collection"),
+    material: text("material"),
+    description: text("description"),
+    supplierId: integer("supplier_id").references(() => suppliers.id, { onDelete: "set null" }),
+    costCents: integer("cost_cents"),
+    priceCents: integer("price_cents"),
+    /** Avisa "estoque baixo" quando uma variação tem esta quantidade ou menos. */
+    lowStockThreshold: integer("low_stock_threshold").notNull().default(1),
+    archivedAt: text("archived_at"),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    uniqueIndex("products_sku_nocase").on(sql`${t.sku} COLLATE NOCASE`),
+    index("products_category").on(t.category),
+    check("products_cost_nonneg", sql`${t.costCents} IS NULL OR ${t.costCents} >= 0`),
+    check("products_price_nonneg", sql`${t.priceCents} IS NULL OR ${t.priceCents} >= 0`),
+    check("products_threshold_nonneg", sql`${t.lowStockThreshold} >= 0`),
+  ],
+);
+
+/** Variação vendável: cor + tamanho/numeração. Produto sem grade tem uma variação "Único". */
+export const productVariants = sqliteTable(
+  "product_variants",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    productId: integer("product_id")
+      .notNull()
+      .references(() => products.id, { onDelete: "cascade" }),
+    position: integer("position").notNull(),
+    color: text("color"),
+    size: text("size"),
+    sku: text("sku"),
+    /** Saldo atual = soma das movimentações. Guardado para listar rápido; pode ficar negativo. */
+    stock: integer("stock").notNull().default(0),
+    archivedAt: text("archived_at"),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    index("product_variants_product").on(t.productId),
+    uniqueIndex("product_variants_sku_nocase").on(sql`${t.sku} COLLATE NOCASE`),
+  ],
+);
+
+export const productPhotos = sqliteTable(
+  "product_photos",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    productId: integer("product_id")
+      .notNull()
+      .references(() => products.id, { onDelete: "cascade" }),
+    /** Nome do arquivo na pasta de fotos (gerado pelo sistema). */
+    fileName: text("file_name").notNull().unique(),
+    /** 0 = capa. */
+    position: integer("position").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [index("product_photos_product").on(t.productId)],
+);
+
+/**
+ * inicial = estoque informado no cadastro; entrada = chegou mercadoria; saida = perda, brinde, defeito;
+ * ajuste = correção por contagem; venda = gerada pelos pedidos de clientes (comprado ou em andamento).
+ */
+export const STOCK_MOVEMENT_KINDS = ["inicial", "entrada", "saida", "ajuste", "venda"] as const;
+export type StockMovementKind = (typeof STOCK_MOVEMENT_KINDS)[number];
+
+export const stockMovements = sqliteTable(
+  "stock_movements",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    variantId: integer("variant_id")
+      .notNull()
+      .references(() => productVariants.id, { onDelete: "cascade" }),
+    kind: text("kind", { enum: STOCK_MOVEMENT_KINDS }).notNull(),
+    /** Positivo entra, negativo sai. */
+    quantity: integer("quantity").notNull(),
+    date: text("date").notNull(),
+    note: text("note"),
+    orderId: integer("order_id").references(() => customerOrders.id, { onDelete: "cascade" }),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    index("stock_movements_variant").on(t.variantId),
+    index("stock_movements_order").on(t.orderId),
+    check("stock_movements_nonzero", sql`${t.quantity} <> 0`),
   ],
 );

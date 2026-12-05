@@ -48,7 +48,9 @@ export default async function PedidoPage({ params, searchParams }: { params: Pro
             {o.items.map((i) => (
               <tr key={i.id}>
                 <td>{PRODUCT_TYPE_LABELS[i.productType]}</td>
-                <td>{i.description ?? "—"}</td>
+                <td>
+                  {i.productId ? <Link className="link" href={`/produtos/${i.productId}`}>{i.description ?? "Ver produto"}</Link> : (i.description ?? "—")}
+                </td>
                 <td className="num">{i.quantity}</td>
                 <td className="num">{i.unitPriceCents == null ? "—" : <Money cents={i.unitPriceCents} />}</td>
                 <td className="num">{i.unitPriceCents == null ? "—" : <Money cents={i.totalCents} />}</td>

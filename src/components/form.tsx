@@ -240,10 +240,10 @@ export function CategoryPicker({
   );
 }
 
-export function SubmitButton({ children, variant = "primary" }: { children: ReactNode; variant?: "primary" | "danger" | "secondary" }) {
+export function SubmitButton({ children, variant = "primary", small = false }: { children: ReactNode; variant?: "primary" | "danger" | "secondary"; small?: boolean }) {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" disabled={pending} aria-disabled={pending} className={`btn btn-${variant}`}>
+    <button type="submit" disabled={pending} aria-disabled={pending} className={`btn btn-${variant} ${small ? "btn-sm" : ""}`}>
       {pending ? "Salvando…" : children}
     </button>
   );
@@ -256,12 +256,14 @@ export function ConfirmAction({
   label,
   confirmLabel,
   variant = "secondary",
+  small = false,
 }: {
   action: (state: FormState, fd: FormData) => Promise<FormState>;
   fields: Record<string, string | number>;
   label: string;
   confirmLabel?: string;
   variant?: "secondary" | "danger";
+  small?: boolean;
 }) {
   const [state, formAction] = useActionState(action, {} as FormState);
   const [armed, setArmed] = useState(false);
@@ -271,14 +273,14 @@ export function ConfirmAction({
         <input key={k} type="hidden" name={k} value={v} />
       ))}
       {confirmLabel && !armed ? (
-        <button type="button" className={`btn btn-${variant}`} onClick={() => setArmed(true)}>
+        <button type="button" className={`btn btn-${variant} ${small ? "btn-sm" : ""}`} onClick={() => setArmed(true)}>
           {label}
         </button>
       ) : (
         <span className="inline-flex gap-2">
-          <SubmitButton variant={variant}>{confirmLabel ?? label}</SubmitButton>
+          <SubmitButton variant={variant} small={small}>{confirmLabel ?? label}</SubmitButton>
           {confirmLabel && (
-            <button type="button" className="btn btn-ghost" onClick={() => setArmed(false)}>
+            <button type="button" className={`btn btn-ghost ${small ? "btn-sm" : ""}`} onClick={() => setArmed(false)}>
               Cancelar
             </button>
           )}

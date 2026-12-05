@@ -1,7 +1,7 @@
 # Cavour Hub
 
 Aplicação web privada para a operação da **Cavour** (sapatos, cintos, carteiras, mochilas e malas de terno).
-Traz a casca compartilhada do hub, o módulo **Financeiro** (com **Fornecedores** e **Contas a pagar**) e o módulo **Clientes**.
+Traz a casca compartilhada do hub, o módulo **Financeiro** (com **Fornecedores** e **Contas a pagar**) o módulo **Clientes** e o módulo **Produtos**.
 
 | Área | O que faz |
 | --- | --- |
@@ -9,6 +9,7 @@ Traz a casca compartilhada do hub, o módulo **Financeiro** (com **Fornecedores*
 | Financeiro | Resumo do período, fluxo de caixa, pró-labore, contas a pagar e categorias |
 | Fornecedores | Cadastro com busca, pedidos, pagamentos, saldo em aberto, vencido e próximo vencimento |
 | Clientes | Cadastro (nascimento, endereço, empresa, contato), pedidos com vários produtos, situação (comprado, em andamento, desejado), contagem por tipo de produto, lista de desejos e aniversariantes do mês |
+| Produtos | Catálogo da marca com fotos, categoria, código (SKU) automático, cores e numeração (variações), custo, preço, margem e markup, estoque por variação com entradas, saídas, contagem e histórico, aviso de estoque baixo. Pedidos de clientes podem escolher o produto do catálogo: compras dão baixa no estoque e desejos mostram quem está esperando. Fotos ficam em `data/fotos-produtos/` |
 
 ## Tecnologia
 
