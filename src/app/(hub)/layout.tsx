@@ -1,9 +1,12 @@
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { logoutAction } from "@/actions/auth";
 import { IconCustomers, IconFinance, IconLogout, IconOverview, IconProducts, IconSuppliers } from "@/components/icons";
+import { HubIntro } from "@/components/hub-intro";
 import { CavourWordmark } from "@/components/logo";
 import { NavLink } from "@/components/nav";
 import { requireOwner } from "@/lib/auth";
+import { HUB_INTRO_COOKIE } from "@/lib/hub-intro";
 
 export const dynamic = "force-dynamic";
 
@@ -23,8 +26,10 @@ function initials(name: string) {
 
 export default async function HubLayout({ children }: { children: React.ReactNode }) {
   const user = await requireOwner();
+  const justLoggedIn = (await cookies()).has(HUB_INTRO_COOKIE);
   return (
     <div className="min-h-dvh lg:flex">
+      {justLoggedIn ? <HubIntro name={user.name} /> : null}
       {/* Barra lateral escura no computador; no celular vira barra superior com as áreas roláveis. */}
       <aside className="sticky top-0 z-20 bg-ink-900 text-white shadow-[0_10px_30px_-20px_rgba(5,8,15,0.9)] lg:flex lg:h-dvh lg:w-64 lg:shrink-0 lg:flex-col lg:shadow-none">
         <div
