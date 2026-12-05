@@ -26,7 +26,7 @@ export default async function LoginPage() {
           priority
           placeholder="blur"
           sizes="(min-width: 1024px) 68vw, 100vw"
-          className="object-cover object-[59%_47%] lg:object-[59%_47%]"
+          className="object-cover object-[50%_49%] lg:object-[50%_49%]"
         />
         {/* Véu: no celular funde a base da foto com o fundo escuro; no computador funde a foto com o painel à direita. */}
         <div className="absolute inset-0 bg-linear-to-b from-transparent from-55% to-[#0a0f1c] lg:bg-linear-to-r lg:from-90%" />
